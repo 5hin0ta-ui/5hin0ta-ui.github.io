@@ -1,6 +1,8 @@
-# username.github.io
+# 5hin0ta-ui.github.io
 
-トップページ（Vite + EJS + YAML）と、既存の Playground を同じリポジトリから GitHub Pages へ配信する。
+トップページ（Vite + EJS + YAML）を GitHub Pages（https://5hin0ta-ui.github.io/）へ配信する。
+
+Playground はこのリポジトリには含めない。別リポジトリ [5hin0ta-ui/playground](https://github.com/5hin0ta-ui/playground) が  で公開している。
 
 ## 構成
 
@@ -12,8 +14,6 @@
 │   └─ locales/
 │       ├─ ja.yml                 日本語の文言
 │       └─ en.yml                 英語の文言
-├─ public/
-│   └─ playground/                既存の Playground（編集禁止・無変換で dist/playground/ へコピー）
 ├─ src/
 │   ├─ index.html                 トップページ（EJS テンプレート）
 │   ├─ css/top.css                デザイントークン（Figma v4 design 由来）とスタイル
@@ -33,8 +33,6 @@
 └─ vite.config.js
 ```
 
-`public/playground/` は、このリポジトリに既にある Playground 一式をそのまま置く。
-
 ## コマンド
 
 | コマンド | 内容 |
@@ -53,7 +51,7 @@ Node.js 20.19 以上（Vite 8 の要件）。
 | Skills・連絡先を変える | `data/site.yml` の `skills` / `contact` |
 | 書体を差し替える | `src/partials/fonts.ejs` と `top.css` の `--font-family-latin` / `--font-family-ja` |
 | 色・余白・文字サイズを変える | `top.css` 冒頭のトークン（元データは `../figma-study/handoff/tokens/`） |
-| Works の画像を差し替える | `src/images/` に置き、`data/site.yml` の `playground.image` を書き換える |
+| Works のカードを足す・変える | `data/site.yml` の `works`（画像は `src/images/`）と、説明文は `data/locales/*.yml` の `works` |
 | 言語を足す | `data/locales/<code>.yml` を置き、`site.yml` の `locales` と `lang_switch.options` に登録 |
 | 既定の表示言語を変える | `site.yml` の `html.display_lang` を `ja` / `en` に変える（既定は ja） |
 
@@ -65,8 +63,6 @@ Node.js 20.19 以上（Vite 8 の要件）。
 
 ## 公開の手順
 
-1. `public/playground/` に既存の Playground を置いて push する
-2. Actions の実行結果で、`Check Playground output` が通っていることを確認する
-3. **そのあとで** Settings → Pages → Source を「GitHub Actions」に切り替える
-
-順序を逆にすると、切り替えた時点で既存の Playground が一時的に 404 になる。
+- `.github/workflows/deploy.yml`：main と v3 の push でビルドする。Pages への公開は main のときだけ
+- 初回は Settings → Pages → Source を「GitHub Actions」にする
+- 作業は v3 などのブランチで行い、確認してから main に取り込む
