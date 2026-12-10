@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja" data-lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shin Ota</title>
+<script>
+  // 保存された選択（言語・テーマ）を描画前に適用する（切り替わりのちらつきを防ぐ）
+  try {
+    // 以前の版で保存された 'both'（日英併記）は無視して既定の ja にする
+    var savedLang = localStorage.getItem('lang');
+    if (savedLang === 'ja' || savedLang === 'en') {
+      document.documentElement.dataset.lang = savedLang;
+    }
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  } catch (e) {}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
+
+  <script type="module" crossorigin src="/assets/index-DihKLdbA.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CZUqrl1L.css">
+</head>
+<body>
+
+<div class="ascii" aria-hidden="true"><canvas class="ascii_canvas"></canvas></div>
+
+<a class="skip_link" href="#main">本文へ移動</a>
+
+<header class="header">
+  <div class="header_inner">
+    <h1 class="header_brand">
+      <span class="header_brand_en" lang="en">Shin Ota</span>
+      <span class="header_brand_ja" lang="ja">オオタシン</span>
+    </h1>
+
+    <div class="header_tools">
+      <nav class="header_nav" aria-label="ページ内">
+        <ul class="header_nav_list" lang="en">
+          <li><a class="link" href="#about">About</a></li>
+          <li><a class="link" href="#works">Works</a></li>
+          <li><a class="link" href="#skills">Skills</a></li>
+          <li><a class="link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header_settings">
+        <div class="lang_switch" role="group" aria-label="表示言語">
+          <button type="button" class="switch_button" data-lang-option="ja" aria-pressed="false" lang="en">JA</button>
+          <span class="lang_switch_separator" aria-hidden="true">/</span>
+          <button type="button" class="switch_button" data-lang-option="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+
+        
+        <button type="button" class="theme_switch" role="switch" aria-checked="false" aria-label="ダークモード">
+          <span class="theme_switch_body">
+            <span class="theme_switch_cell theme_switch_cell--light"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+</span>
+            <span class="theme_switch_cell theme_switch_cell--dark"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="section_statement">
+    <div class="section_inner">
+      <p class="section_statement_text" lang="en"><span class="section_statement_band">Build it right, then play.</span></p>
+    </div>
+  </div>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="section_inner">
+      <hgroup class="heading">
+        <p class="heading_label" lang="en">About</p>
+        <h2 class="heading_title" id="about-title" lang="ja">自己紹介</h2>
+      </hgroup>
+      <div class="section_content">
+                <p class="text_block i18n" lang="ja">1984年、三重県生まれ。大阪在住。<br>Web制作会社で20年、コーダー／マークアップエンジニアとして働いています。<br>Web 2.0と呼ばれた頃から、スマートフォンが広まってレスポンシブデザインが当たり前になるまで、技術の移り変わりを現場で見てきました。<br>繁忙期に修正と更新を何度も繰り返した経験から、保守性の高いコードを書くことを心がけています。<br>HTMLとCSSの変化を追いかけ、覚えたことは周りに共有するようにしています。</p>
+                <p class="text_block i18n" lang="en">Born in Mie, Japan, in 1984. Based in Osaka.<br>Front-end coder and markup engineer with 20 years at a web production company.<br>I started around the Web 2.0 era and kept working through the move to smartphones and responsive design.<br>Busy seasons of constant revisions taught me to write maintainable code.<br>I keep up with how HTML and CSS evolve, and share what I learn along the way.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="works" aria-labelledby="works-title">
+    <div class="section_inner">
+      <hgroup class="heading">
+        <p class="heading_label" lang="en">Works</p>
+        <h2 class="heading_title" id="works-title" lang="ja">制作物</h2>
+      </hgroup>
+      <div class="works_body section_content">
+      <ul class="works_list">
+        <li class="works_item">
+          <a class="card" href="playground/">
+            <div class="card_media">
+              <img src="/assets/playground-banner-DEeeEI16.png" alt="" width="1440" height="849" loading="lazy" decoding="async">
+            </div>
+            <div class="card_text">
+              <h3 class="card_title" lang="en">Playground</h3>
+              <div class="card_text_body">
+                <p class="text_block i18n" lang="ja">シェーダーやパーティクルを使った小さな実験を置いています。作りかけのものも、そのまま並べています。</p>
+                <p class="text_block i18n" lang="en">Small experiments with shaders, particles and generative patterns. Unfinished pieces stay on the list as they are.</p>
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="works_item">
+          <a class="card" href="wcag/">
+            <div class="card_media">
+              <img src="/assets/wcag-banner-CFr9970N.png" alt="" width="1440" height="849" loading="lazy" decoding="async">
+            </div>
+            <div class="card_text">
+              <h3 class="card_title" lang="ja">WCAG 2.2 達成基準チェックリスト</h3>
+              <div class="card_text_body">
+                <p class="text_block i18n" lang="ja">WCAG 2.2 の全達成基準を、かみ砕いた解説・対処方法・確認項目つきで一覧できる、Web 制作者のためのアクセシビリティ・チェックリストです。</p>
+                <p class="text_block i18n" lang="en">An accessibility checklist for web makers that lists every WCAG 2.2 success criterion, with plain-language explanations, fixes and checks for each.</p>
+              </div>
+            </div>
+          </a>
+        </li>
+      </ul>
+                <p class="text_block works_note i18n" lang="ja">※お仕事で制作した案件は掲載していません。制作実績については別途<a class="link" href="#contact">お問い合わせ</a>ください。</p>
+        <p class="text_block works_note i18n" lang="en">Client work is not shown here. Please <a class="link" href="#contact">contact me</a> for details on past projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="section_inner">
+      <hgroup class="heading">
+        <p class="heading_label" lang="en">Skills</p>
+        <h2 class="heading_title" id="skills-title" lang="ja">できること</h2>
+      </hgroup>
+      <div class="skills_body section_content">
+        <div class="skills_lead">
+          <p class="text_block i18n" lang="ja">HTML・CSS・素のJavaScriptで組むのが基本です。以前はSCSSも使っていましたが、CSSそのものが進化したので、今はプレーンなCSSに戻しました。コーポレートサイトのような規模の大きい案件や多言語対応の案件では、Viteを使って制作を効率化しています。AIは、効率・保守性・堅牢性の面で相談できるアドバイザーとして使っています。</p>
+          <p class="text_block i18n" lang="en">I build with HTML, CSS and plain JavaScript. I used SCSS for years, but CSS itself has come far enough that I&#39;ve gone back to writing it plain. For larger projects such as corporate sites, or sites in several languages, I use Vite to streamline the work. I also use AI as an adviser on efficiency, maintainability and robustness.</p>
+        </div>
+                <div class="skill_tree" lang="en">
+          <p class="skill_tree_node skill_tree_node--branch">skills<span aria-hidden="true">/</span></p>
+          <ul class="skill_tree_groups">
+            <li class="skill_tree_group">
+              <span class="skill_tree_node skill_tree_node--branch">markup<span aria-hidden="true">/</span></span>
+              <ul class="skill_tree_leaves">
+                <li class="skill_tree_node">HTML</li>
+                <li class="skill_tree_node">CSS</li>
+                <li class="skill_tree_node">SCSS</li>
+                <li class="skill_tree_node">Pug</li>
+              </ul>
+            </li>
+            <li class="skill_tree_group">
+              <span class="skill_tree_node skill_tree_node--branch">script<span aria-hidden="true">/</span></span>
+              <ul class="skill_tree_leaves">
+                <li class="skill_tree_node">JavaScript</li>
+                <li class="skill_tree_node">jQuery</li>
+              </ul>
+            </li>
+            <li class="skill_tree_group">
+              <span class="skill_tree_node skill_tree_node--branch">motion<span aria-hidden="true">/</span></span>
+              <ul class="skill_tree_leaves">
+                <li class="skill_tree_node">GSAP</li>
+                <li class="skill_tree_node">Lottie</li>
+              </ul>
+            </li>
+            <li class="skill_tree_group">
+              <span class="skill_tree_node skill_tree_node--branch">build<span aria-hidden="true">/</span></span>
+              <ul class="skill_tree_leaves">
+                <li class="skill_tree_node">Vite</li>
+                <li class="skill_tree_node">EJS</li>
+                <li class="skill_tree_node">Gulp</li>
+                <li class="skill_tree_node">SVN / Git</li>
+              </ul>
+            </li>
+            <li class="skill_tree_group">
+              <span class="skill_tree_node skill_tree_node--branch">design<span aria-hidden="true">/</span></span>
+              <ul class="skill_tree_leaves">
+                <li class="skill_tree_node">Figma</li>
+                <li class="skill_tree_node">Adobe XD</li>
+                <li class="skill_tree_node">Photoshop</li>
+                <li class="skill_tree_node">Illustrator</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="section footer" id="contact" aria-labelledby="contact-title">
+  <div class="section_inner">
+    <hgroup class="heading">
+      <p class="heading_label" lang="en">Contact</p>
+      <h2 class="heading_title" id="contact-title" lang="ja">連絡先</h2>
+    </hgroup>
+    <ul class="footer_list section_content" lang="en">
+      <li><a class="link" href="mailto:ota.234.ota@gmail.com">Email</a></li>
+      <li><a class="link" href="https://www.instagram.com/5hin0ta/">Instagram</a></li>
+      <li><a class="link" href="https://github.com/5hin0ta-ui">GitHub</a></li>
+    </ul>
+        <p class="footer_version" lang="en">ver 1.0</p>
+  </div>
+</footer>
+
+<button type="button" class="ascii_toggle" aria-pressed="false" aria-label="背景アニメーションを一時停止" title="背景アニメーションを一時停止">
+  <span class="ascii_toggle_icon--pause"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+</span>
+  <span class="ascii_toggle_icon--play"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+</span>
+</button>
+
+
+</body>
+</html>
