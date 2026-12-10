@@ -1,0 +1,23 @@
+# English copy (TODO: placeholder — replace with the final text)
+
+skills:
+  # Skills のリード（確定稿）
+  lead: I build with HTML, CSS and plain JavaScript. I used SCSS for years, but CSS itself has come far enough that I've gone back to writing it plain. For larger projects such as corporate sites, or sites in several languages, I use Vite to streamline the work. I also use AI as an adviser on efficiency, maintainability and robustness.
+
+works:
+  # Works のカードの説明文（キーは site.yml の works[].key）。wcag は日本語の原文からの訳（要確認）
+  playground: Small experiments with shaders, particles and generative patterns. Unfinished pieces stay on the list as they are.
+  wcag: An accessibility checklist for web makers that lists every WCAG 2.2 success criterion, with plain-language explanations, fixes and checks for each.
+  # 制作物の一覧の下の注釈
+  note:
+    text: Client work is not shown here. Please contact me for details on past projects.
+    link: contact me   # text の中のこの語を Contact へのリンクにする
+
+about:
+  # 自己紹介（確定稿）。行ごとに改行して表示する（index.html で <br> に置き換え）
+  statement: |-
+    Born in Mie, Japan, in 1984. Based in Osaka.
+    Front-end coder and markup engineer with 20 years at a web production company.
+    I started around the Web 2.0 era and kept working through the move to smartphones and responsive design.
+    Busy seasons of constant revisions taught me to write maintainable code.
+    I keep up with how HTML and CSS evolve, and share what I learn along the way.

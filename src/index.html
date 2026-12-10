@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="<%= site.html.lang %>" data-lang="<%= site.html.display_lang %>" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= site.title %></title>
+<script>
+  // 保存された選択（言語・テーマ）を描画前に適用する（切り替わりのちらつきを防ぐ）
+  try {
+    // 以前の版で保存された 'both'（日英併記）は無視して既定の ja にする
+    var savedLang = localStorage.getItem('lang');
+    if (savedLang === 'ja' || savedLang === 'en') {
+      document.documentElement.dataset.lang = savedLang;
+    }
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  } catch (e) {}
+</script>
+<%- include('partials/fonts.ejs') %>
+<link rel="stylesheet" href="./css/top.css">
+</head>
+<body>
+
+<%# 背景アニメーション（ascii-statue）。装飾なので読み上げから隠す -%>
+<div class="ascii" aria-hidden="true"><canvas class="ascii_canvas"></canvas></div>
+
+<a class="skip_link" href="#main"><%= site.skip_link %></a>
+
+<header class="header">
+  <div class="header_inner">
+    <h1 class="header_brand">
+      <span class="header_brand_en" lang="en"><%= site.name.en %></span>
+      <span class="header_brand_ja" lang="ja"><%= site.name.ja %></span>
+    </h1>
+
+    <div class="header_tools">
+      <nav class="header_nav" aria-label="ページ内">
+        <ul class="header_nav_list" lang="en">
+<% site.nav.forEach(({ label, href }) => { -%>
+          <li><a class="link" href="<%= href %>"><%= label %></a></li>
+<% }) -%>
+        </ul>
+      </nav>
+
+      <div class="header_settings">
+        <div class="lang_switch" role="group" aria-label="<%= site.lang_switch.label %>">
+<% site.lang_switch.options.forEach(({ code, label }, i) => { -%>
+<% if (i > 0) { -%>
+          <span class="lang_switch_separator" aria-hidden="true">/</span>
+<% } -%>
+          <button type="button" class="switch_button" data-lang-option="<%= code %>" aria-pressed="false" lang="en"><%= label %></button>
+<% }) -%>
+        </div>
+
+        <%# テーマのスイッチ。aria-checked="true" が Dark。左が太陽（Light）、右が月（Dark） %>
+        <button type="button" class="theme_switch" role="switch" aria-checked="false" aria-label="<%= site.theme_switch.label %>">
+          <span class="theme_switch_body">
+            <span class="theme_switch_cell theme_switch_cell--light"><%- include('partials/icon-sun.ejs') %></span>
+            <span class="theme_switch_cell theme_switch_cell--dark"><%- include('partials/icon-moon.ejs') %></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="section_statement">
+    <div class="section_inner">
+      <p class="section_statement_text" lang="en"><span class="section_statement_band"><%= site.statement %></span></p>
+    </div>
+  </div>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="section_inner">
+      <hgroup class="heading">
+        <p class="heading_label" lang="en"><%= site.headings.about.label %></p>
+        <h2 class="heading_title" id="about-title" lang="ja"><%= site.headings.about.title %></h2>
+      </hgroup>
+      <div class="section_content">
+<% locales.forEach(({ code, t }) => { -%>
+        <%# 自己紹介は YAML の改行の位置で <br> を入れる（各行はエスケープして出力） -%>
+        <p class="text_block i18n" lang="<%= code %>"><% t.about.statement.split('\n').forEach((line, i) => { %><% if (i) { %><br><% } %><%= line %><% }) %></p>
+<% }) -%>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="works" aria-labelledby="works-title">
+    <div class="section_inner">
+      <hgroup class="heading">
+        <p class="heading_label" lang="en"><%= site.headings.works.label %></p>
+        <h2 class="heading_title" id="works-title" lang="ja"><%= site.headings.works.title %></h2>
+      </hgroup>
+      <div class="works_body section_content">
+      <ul class="works_list">
+<% site.works.forEach((work) => { -%>
+        <li class="works_item">
+          <a class="card" href="<%= work.href %>">
+            <div class="card_media">
+              <img src="<%= work.image.src %>" alt="<%= work.image.alt %>" width="<%= work.image.width %>" height="<%= work.image.height %>" loading="lazy" decoding="async">
+            </div>
+            <div class="card_text">
+              <h3 class="card_title" lang="<%= work.title_lang %>"><%= work.title %></h3>
+              <div class="card_text_body">
+<% locales.forEach(({ code, t }) => { -%>
+                <p class="text_block i18n" lang="<%= code %>"><%= t.works[work.key] %></p>
+<% }) -%>
+              </div>
+            </div>
+          </a>
+        </li>
+<% }) -%>
+      </ul>
+        <%# 注釈：仕事の案件は載せていない旨。note.link の語を Contact へのリンクにする -%>
+<% locales.forEach(({ code, t }) => { -%>
+<% const [before, ...rest] = t.works.note.text.split(t.works.note.link); -%>
+        <p class="text_block works_note i18n" lang="<%= code %>"><%= before %><a class="link" href="#contact"><%= t.works.note.link %></a><%= rest.join(t.works.note.link) %></p>
+<% }) -%>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="section_inner">
+      <hgroup class="heading">
+        <p class="heading_label" lang="en"><%= site.headings.skills.label %></p>
+        <h2 class="heading_title" id="skills-title" lang="ja"><%= site.headings.skills.title %></h2>
+      </hgroup>
+      <div class="skills_body section_content">
+        <div class="skills_lead">
+<% locales.forEach(({ code, t }) => { -%>
+          <p class="text_block i18n" lang="<%= code %>"><%= t.skills.lead %></p>
+<% }) -%>
+        </div>
+        <%# スキルツリー：根 → 分類 → スキル。入れ子のリストで組み、線は CSS で引く。末尾の「/」は飾りなので読み上げない -%>
+        <div class="skill_tree" lang="en">
+          <p class="skill_tree_node skill_tree_node--branch">skills<span aria-hidden="true">/</span></p>
+          <ul class="skill_tree_groups">
+<% site.skills.forEach((group) => { -%>
+            <li class="skill_tree_group">
+              <span class="skill_tree_node skill_tree_node--branch"><%= group.name %><span aria-hidden="true">/</span></span>
+              <ul class="skill_tree_leaves">
+<% group.items.forEach((item) => { -%>
+                <li class="skill_tree_node"><%= item %></li>
+<% }) -%>
+              </ul>
+            </li>
+<% }) -%>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="section footer" id="contact" aria-labelledby="contact-title">
+  <div class="section_inner">
+    <hgroup class="heading">
+      <p class="heading_label" lang="en"><%= site.headings.contact.label %></p>
+      <h2 class="heading_title" id="contact-title" lang="ja"><%= site.headings.contact.title %></h2>
+    </hgroup>
+    <ul class="footer_list section_content" lang="en">
+<% site.contact.forEach(({ label, href }) => { -%>
+      <li><a class="link" href="<%= href %>"><%= label %></a></li>
+<% }) -%>
+    </ul>
+    <%# サイトの版。site.yml の version -%>
+    <p class="footer_version" lang="en">ver <%= site.version %></p>
+  </div>
+</footer>
+
+<%# 背景アニメーションの一時停止（WCAG 2.2.2）。.ascii の中には置けない（aria-hidden・pointer-events: none のため） -%>
+<%# アイコンだけのボタン。読み上げ名は aria-label で固定（状態はモジュールが aria-pressed で切り替える） -%>
+<button type="button" class="ascii_toggle" aria-pressed="false" aria-label="<%= site.ascii_toggle %>" title="<%= site.ascii_toggle %>">
+  <span class="ascii_toggle_icon--pause"><%- include('partials/icon-pause.ejs') %></span>
+  <span class="ascii_toggle_icon--play"><%- include('partials/icon-play.ejs') %></span>
+</button>
+
+<script type="module" src="./js/lang-toggle.js"></script>
+<script type="module" src="./js/theme-toggle.js"></script>
+<script type="module" src="./js/header-height.js"></script>
+<script type="module" src="./js/ascii-bg.js"></script>
+
+</body>
+</html>

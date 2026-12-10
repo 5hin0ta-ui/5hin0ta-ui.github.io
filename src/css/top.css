@@ -1,0 +1,783 @@
+/* =============================================================
+   top.css — トップページ
+   出典: Figma v4 design（../figma-study/handoff/spec.md、tokens/_tokens.scss）
+   Light 既定・トグルで Dark・本文は JA / EN の一方を表示（既定 JA）・768px で切り替え
+   ============================================================= */
+
+/* =============================================================
+   トークン（handoff/tokens/_tokens.scss と同じ値）
+   ============================================================= */
+
+/* 基準幅（Figma のフレーム幅） ----------------------------------- */
+:root {
+  --min-viewport-width: 375;
+  --max-viewport-width: 1440;
+  --min-fluid-ratio: calc(1 / var(--min-viewport-width) * 100dvi);
+  --max-fluid-ratio: calc(1 / var(--max-viewport-width) * 100dvi);
+
+  --page-max-width: 1440px;   /* これより広い画面では中身を中央に置く */
+}
+
+/* 色（Light 既定） ------------------------------------------------ */
+:root {
+  --color-bg-base: #ffffff;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #4d4d4d;
+  --color-text-link: #00118f;
+  --color-text-on-focus: #00118f;
+  --color-border-divider: #cccccc;
+  --color-border-strong: #666666;   /* テーマスイッチの枠 */
+  --color-focus-outline: #000000;
+  --color-focus-ring: #ffd43d;
+  --color-focus-bg: #ffd43d;
+  color-scheme: light;
+}
+
+/* 色（Dark）。theme-toggle.js が <html data-theme="dark"> を付ける */
+:root[data-theme="dark"] {
+  --color-bg-base: #1a1a1a;
+  --color-text-primary: #f2f2f2;
+  --color-text-secondary: #b3b3b3;
+  --color-text-link: #9db7f9;
+  --color-text-on-focus: #00118f;
+  --color-border-divider: #4d4d4d;
+  --color-border-strong: #999999;
+  --color-focus-outline: #ffd43d;
+  --color-focus-ring: #000000;
+  --color-focus-bg: #ffd43d;
+  color-scheme: dark;
+}
+
+/* 書体（Figma の書体モード A） ------------------------------------ */
+:root {
+  --font-fallback: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  --font-family-ja: "Noto Sans JP", var(--font-fallback);
+  /* 欧文の指定の中に和文が混ざっても Noto Sans JP で出るよう、2 番目に置く */
+  --font-family-latin: "Arimo", "Noto Sans JP", "Helvetica Neue", Helvetica, Arial, var(--font-fallback);
+  --font-family-base: var(--font-family-ja);
+
+  --fw-regular: 400;
+  --fw-bold: 700;
+}
+
+/* 文字サイズ（display / heading / body の 3 段） ------------------- */
+:root {
+  --fs-display: min(64px, calc(64 * var(--max-fluid-ratio)));
+  --fs-heading: min(32px, calc(32 * var(--max-fluid-ratio)));
+  --fs-body: 16px;   /* PC・SP とも 16px なのでフルードにしない */
+
+  --lh-display: 1.4;
+  --lh-heading: 1.5;
+  --lh-body: 1.75;
+  --ls-display: 0;
+  --ls-heading: 0.01em;
+  --ls-body: 0.02em;
+}
+
+/* 余白・グリッド・線 ------------------------------------------------ */
+:root {
+  --space-page-inline: 80px;
+  --space-section-block: 128px;
+  --space-stack-xl: 64px;
+  --space-stack-lg: 40px;
+  --space-stack-md: 24px;
+  --space-stack-sm: 16px;
+  --space-stack-xs: 8px;
+  --space-stack-2xs: 4px;
+  --space-focus-offset: 2px;
+  --grid-gutter: 24px;
+  --size-text-measure: 628px;   /* 本文の最大幅（PC 12 列の 6 列分 = col 5–10） */
+
+  --radius-control: 4px;
+  --border-width-default: 1px;
+  --border-width-focus-ring: 2px;
+  --border-width-focus-outline: 4px;
+
+  /* 箱の影：右下に 4px、ぼかしなし。色は線の色（Light #666 / Dark #999。テーマで切り替わる） */
+  --shadow-box: 4px 4px 0 var(--color-border-strong);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --fs-display: calc(36 * var(--min-fluid-ratio));
+    --fs-heading: calc(24 * var(--min-fluid-ratio));
+
+    --space-page-inline: 20px;
+    --space-section-block: 64px;
+    --space-stack-xl: 40px;
+    --space-stack-lg: 32px;
+    --space-stack-md: 16px;
+    --space-stack-sm: 12px;
+    --grid-gutter: 16px;
+  }
+}
+
+/* =============================================================
+   共通の挙動（lp-css-rules の共通部分）
+   ============================================================= */
+:where(:root) {
+  text-spacing-trim: trim-start;
+  text-autospace: normal;
+  line-break: strict;
+  scrollbar-gutter: stable;
+  background-color: var(--color-bg-base);
+}
+:where(pre, code, input, textarea, [contenteditable], time) {
+  text-autospace: no-autospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:where(body) {
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  color: var(--color-text-primary);
+  /* 背景色は :root だけに付ける。body に付けると z-index: -1 の .ascii が隠れる */
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+
+:where(h1, h2, h3, p, ul, figure) { margin: 0; }
+:where(h1, h2, h3) { font-size: inherit; line-height: inherit; font-weight: inherit; }
+:where(p) { text-wrap: pretty; }
+:where(ul) { padding: 0; list-style-type: ""; }
+:where(img) { display: block; max-inline-size: 100%; block-size: auto; }
+
+/* 英語は欧文書体、日本語は和文書体 */
+:where(:lang(en)) { font-family: var(--font-family-latin); }
+:where(:lang(ja)) { font-family: var(--font-family-ja); word-break: auto-phrase; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* フォーカス表示（DADS の二重線：内側に黄のリング、外側に黒の線。Dark は反転） */
+:focus-visible {
+  outline: var(--border-width-focus-outline) solid var(--color-focus-outline);
+  outline-offset: var(--border-width-focus-ring);
+  box-shadow: 0 0 0 var(--border-width-focus-ring) var(--color-focus-ring);
+}
+
+/* =============================================================
+   部品
+   ============================================================= */
+
+/* link（ナビ・連絡先） ----------------------------------------------- */
+.link {
+  display: inline-block;
+  color: var(--color-text-link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  border-radius: var(--radius-control);
+}
+.link:hover { text-decoration-thickness: 3px; }
+.link:focus-visible {
+  color: var(--color-text-on-focus);
+  background-color: var(--color-focus-bg);
+}
+
+/* スキップリンク（フォーカスを受けたときだけ表示） -------------------- */
+.skip_link {
+  position: absolute;
+  inset-block-start: var(--space-stack-xs);
+  inset-inline-start: var(--space-stack-xs);
+  z-index: 10;
+  padding: var(--space-stack-xs) var(--space-stack-sm);
+  color: var(--color-text-on-focus);
+  background-color: var(--color-focus-bg);
+  border-radius: var(--radius-control);
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+.skip_link:not(:focus) {
+  clip-path: inset(50%);
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0;
+}
+
+/* switch_button（言語トグル。Figma の switch_button 51:245）
+   寸法は link と同じ：行の高さ 28 ＋ 四辺 2px（focus-offset）＝高さ 32
+   枠線は forced-colors 対策で transparent の 1px を残し、その分 padding を 1px 減らす */
+.switch_button {
+  padding: calc(var(--space-focus-offset) - var(--border-width-default));
+  font: inherit;
+  font-family: var(--font-family-latin);
+  color: var(--color-text-secondary);
+  background: none;
+  border: var(--border-width-default) solid;
+  border-color: transparent;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.switch_button[aria-pressed="true"] {
+  font-weight: var(--fw-bold);
+  color: var(--color-text-primary);
+}
+/* hover は Figma に無い。選ばれていない方だけ link に合わせて下線 */
+.switch_button:not([aria-pressed="true"]):hover {
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+.switch_button:focus-visible {
+  color: var(--color-text-on-focus);
+  background-color: var(--color-focus-bg);
+}
+
+/* theme_switch（テーマ。Figma の theme_switch 60:332）
+   全体 58×32：外側の余白 2px ＋ 本体 54×28（枠 1px ＋ セル 26×26 × 2）
+   左が太陽（Light）、右が月（Dark）。選ばれている側のセルを塗り、アイコンを反転する */
+.theme_switch {
+  display: inline-flex;
+  padding: var(--space-focus-offset);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.theme_switch_body {
+  display: flex;
+  background-color: var(--color-bg-base);
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+}
+.theme_switch_cell {
+  display: grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-control);
+}
+.theme_switch_cell .icon { display: block; }
+.theme_switch[aria-checked="false"] .theme_switch_cell--light,
+.theme_switch[aria-checked="true"] .theme_switch_cell--dark {
+  color: var(--color-bg-base);
+  background-color: var(--color-text-primary);
+}
+/* フォーカス：外線はボタンの縁（余白 2px の外）、余白 2px をリングで埋め、本体を黄に */
+.theme_switch:focus-visible {
+  outline-offset: 0;
+  box-shadow: none;
+}
+.theme_switch:focus-visible .theme_switch_body {
+  background-color: var(--color-focus-bg);
+  box-shadow: 0 0 0 var(--border-width-focus-ring) var(--color-focus-ring);
+}
+.theme_switch:focus-visible .theme_switch_cell { color: var(--color-text-on-focus); }
+.theme_switch:focus-visible[aria-checked="false"] .theme_switch_cell--light,
+.theme_switch:focus-visible[aria-checked="true"] .theme_switch_cell--dark {
+  color: var(--color-bg-base);
+}
+
+/* heading（英ラベル＋日本語タイトル） --------------------------------- */
+.heading {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-stack-xs);
+}
+.heading_label {
+  color: var(--color-text-secondary);
+}
+.heading_title {
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+/* text_block（1 言語の本文。最大幅 628px） ----------------------------- */
+.text_block {
+  max-inline-size: var(--size-text-measure);
+}
+
+/* card（Works。カード全体が 1 つのリンク） ----------------------------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-stack-sm);
+  color: inherit;
+  text-decoration: none;
+}
+/* 画像はサイトのスクリーンショット。切り抜かずに元の比率（width / height 属性）で見せる */
+.card_media img {
+  inline-size: 100%;
+}
+.card_text {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-stack-xs);
+}
+.card_title {
+  font-weight: var(--fw-bold);
+  color: var(--color-text-link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.card:hover .card_title { text-decoration-thickness: 3px; }
+
+/* link・card：下線が中央から伸びる（擬似要素は使わない）
+   text-decoration-inset 対応ブラウザだけ。ふだんは左右から 50% ずつ削って下線を見せず、
+   hover・focus-visible で 0 に戻す。太さは Figma の hover と同じ 3px。
+   非対応ブラウザは上の「1px → 3px」のまま */
+@supports (text-decoration-inset: 50%) {
+  .link,
+  .card_title {
+    text-decoration-thickness: 3px;
+    text-decoration-inset: 50%;
+    transition-property: text-decoration-inset;
+    transition-duration: 200ms;
+  }
+  .link:focus-visible,
+  .card:focus-visible .card_title {
+    text-decoration-inset: 0;
+  }
+  @media (any-hover: hover) {
+    .link:any-link:hover,
+    .card:any-link:hover .card_title {
+      text-decoration-inset: 0;
+    }
+  }
+}
+
+/* skill_tree（操作できない要素。状態なし） -----------------------------
+   根（skills/）→ 分類（markup/ など）→ スキル の 3 段。根と分類は塗りを反転した箱、スキルはふつうの箱。
+   線は 1px の border（強制カラーモードでも残る）。
+   間隔 --tree-gap を 1 単位とし、字下げは 2 単位、線は字下げの真ん中（1 単位目）を通る。
+   各スキルの左に 1 単位の横線を付けるので、どこで折り返しても、行頭の箱は左の縦線に、2 つ目以降は左隣の箱につながる。
+   広いとき：分類の右にスキルを並べ、入りきらなければ折り返す（2 行目以降は分類の右端から下りる縦線につながる）。
+   狭いとき（ツリーの幅 30rem 未満）：スキルを分類の下に回す（Figma の SP と同じ形）。画面幅ではなくツリーの幅で切り替える */
+.skill_tree {
+  --tree-gap: var(--space-stack-sm);
+  --tree-line: var(--border-width-default) solid var(--color-border-strong);
+  /* 箱の高さ（1 行の文字＋上下の余白）。最後の分類・最後の行の中心で線を止めるのに使う */
+  --tree-node-h: calc(var(--fs-body) * var(--lh-body) + var(--space-stack-sm) * 2);
+
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: var(--tree-gap);
+}
+.skill_tree_node {
+  position: relative;
+  display: block;
+  padding: var(--space-stack-sm);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  background-color: var(--color-bg-base);
+  box-shadow: var(--shadow-box);
+}
+.skill_tree_node--branch {
+  flex: none;
+  color: var(--color-bg-base);
+  background-color: var(--color-text-primary);
+}
+
+/* 分類の並び：左に幹。幹は各分類が自分のぶんを引き、上の隙間まで伸ばしてつなぐ。最後の分類は箱の中心で止める */
+.skill_tree_groups {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--tree-gap);
+  align-self: stretch;
+  margin: 0;
+  padding-inline-start: calc(var(--tree-gap) * 2);
+}
+.skill_tree_group {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+.skill_tree_group::before {
+  position: absolute;
+  inset-block: calc(var(--tree-gap) * -1) 0;
+  inset-inline-start: calc(var(--tree-gap) * -1);
+  border-inline-start: var(--tree-line);
+  content: "";
+}
+.skill_tree_group:last-child::before {
+  inset-block-end: auto;
+  block-size: calc(var(--tree-gap) + var(--tree-node-h) / 2);
+}
+
+/* 分類とスキルの左の横線（1 単位） */
+:is(.skill_tree_group, .skill_tree_leaves) > .skill_tree_node::before {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(var(--tree-gap) * -1);
+  inline-size: var(--tree-gap);
+  border-block-start: var(--tree-line);
+  content: "";
+}
+
+/* スキルの並び：折り返したときの縦線は、1 行目の中心から最後の行の中心まで */
+.skill_tree_leaves {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--tree-gap);
+  min-inline-size: 0;
+  margin: 0;
+  padding-inline-start: var(--tree-gap);
+}
+.skill_tree_leaves::before {
+  position: absolute;
+  inset-block: calc(var(--tree-node-h) / 2);
+  inset-inline-start: 0;
+  border-inline-start: var(--tree-line);
+  content: "";
+}
+
+@container (width < 30rem) {
+  .skill_tree_group {
+    flex-direction: column;
+    row-gap: var(--tree-gap);
+  }
+  .skill_tree_leaves {
+    align-self: stretch;
+    padding-inline-start: calc(var(--tree-gap) * 2);
+  }
+  /* 縦線は分類の箱の下端から、最後の行の中心まで */
+  .skill_tree_leaves::before {
+    inset-block-start: calc(var(--tree-gap) * -1);
+    inset-inline-start: var(--tree-gap);
+  }
+}
+
+/* =============================================================
+   レイアウト
+   ============================================================= */
+
+/* 各ブロックの中身：1440px で頭打ちにして中央へ。PC は 12 列 */
+.section_inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  max-inline-size: var(--page-max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-page-inline);
+}
+
+/* 見出し col 1–4｜中身 col 5–12 */
+.heading { grid-column: 1 / span 4; }
+.section_content { grid-column: 5 / -1; }
+
+/* header ------------------------------------------------------------- */
+/* ヘッダーは透明。ブランド・ナビ・設定（JA / EN＋テーマ）の 3 つを箱にする（箱の指定は下の「ブロックの地色」） */
+.header {
+  border-block-end: var(--border-width-default) solid var(--color-border-divider);
+}
+.header_inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-stack-md);
+  row-gap: var(--space-stack-xs);
+  max-inline-size: var(--page-max-width);
+  margin-inline: auto;
+  padding: var(--space-stack-md) var(--space-page-inline);
+}
+.header_brand {
+  display: flex;
+  flex-direction: column;
+}
+.header_brand_en { font-weight: var(--fw-bold); }
+.header_brand_ja { color: var(--color-text-secondary); }
+
+.header_tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-stack-md);
+  row-gap: var(--space-stack-xs);
+}
+.header_nav_list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-stack-sm);
+}
+
+/* 言語（JA / EN）とテーマのスイッチを 1 つにまとめる */
+.header_settings {
+  display: flex;
+  align-items: center;
+  column-gap: var(--space-stack-sm);
+}
+.lang_switch {
+  display: flex;
+  align-items: center;
+  column-gap: var(--space-stack-2xs);
+}
+.lang_switch_separator {
+  font-family: var(--font-family-latin);
+  color: var(--color-text-secondary);
+}
+
+/* statement ---------------------------------------------------------- */
+.section_statement .section_inner {
+  padding-block: var(--space-section-block);
+}
+.section_statement_text {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  grid-column: 5 / -1;   /* 英語のみ。本文と同じ col 5–12 */
+}
+/* PC のみ：画面の高さ − ヘッダーの高さ。文字は上下中央
+   --header-height は header-height.js が入れる。既定値 137px は PC ヘッダーの実測（箱の余白込み）
+   dvh はアドレスバーの伸縮で変わる（iPad 横向きなど）。動かしたくなければ svh にする */
+@media (min-width: 769px) {
+  .section_statement .section_inner {
+    min-block-size: calc(100dvh - var(--header-height, 137px));
+    align-items: center;
+  }
+}
+/* 背景の像（.ascii）に文字が重なるので、行ごとに地色の帯を敷く（コントラストを地色と同じにする）
+   box-decoration-break: clone で、折り返した各行にも帯と左右の余白が付く。
+   帯の左端を列（col 5）に揃え、文字は余白のぶん内側に入る */
+.section_statement_band {
+  padding-inline: var(--space-stack-sm);
+  background-color: var(--color-bg-base);
+  box-shadow: var(--shadow-box);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* about / works / skills / footer 共通 ------------------------------- */
+.section {
+  border-block-start: var(--border-width-default) solid var(--color-border-divider);
+}
+/* 上下余白は footer と同じ section-block（2026-12-09 に stack-xl から変更） */
+.section > .section_inner {
+  padding-block: var(--space-section-block);
+}
+
+/* ブロックの地色（Figma の block 地色）---------------------------------
+   セクションは透明にして、固定背景の方眼と像をブロックの隙間から見せる。
+   ヘッダーの 3 つ・見出し・本文・カード・連絡先の各ブロックを地色の箱にし、
+   右下に 4px のシャドウ（ぼかしなし）を付ける。
+   箱の縁を列（グリッド）に揃え、文字は余白 stack-sm（PC 16 / SP 12）のぶん内側に入る。
+   本文の箱は .text_block の最大幅 628px（6 列）に収まり、文字の幅は 628 − 余白 × 2 になる */
+:is(.header_brand, .header_nav, .header_settings, .heading, .card, .footer_list, .footer_version),
+:is(.section_content, .skills_lead) > .text_block {
+  padding: var(--space-stack-sm);
+  background-color: var(--color-bg-base);
+  box-shadow: var(--shadow-box);
+}
+/* 見出しと連絡先は中身の大きさの箱にする（列の幅・行の高さいっぱいに伸ばさない） */
+.heading,
+.footer_list,
+.footer_version {
+  inline-size: fit-content;
+  align-self: start;
+}
+
+/* works -------------------------------------------------------------- */
+/* 注釈（日本語）は先頭の「※」をぶら下げ、2 行目以降を ※ のぶんずらす */
+.works_note:lang(ja) {
+  padding-inline-start: calc(var(--space-stack-sm) + 1em);
+  text-indent: -1em;
+}
+/* 文中のリンク：inline-block なので text-indent を受け継いで字がずれる → 0 に戻す。
+   色だけでは本文と見分けにくいので、下線はいつも出す（hover で 3px。中央から伸びる演出はしない） */
+.works_note .link {
+  text-indent: 0;
+  text-decoration-thickness: 1px;
+  text-decoration-inset: 0;
+}
+.works_note .link:hover { text-decoration-thickness: 3px; }
+/* カードの一覧と、その下の注釈 */
+.works_body {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-stack-md);
+}
+/* カードを 2 列に。1 列が 280px を切る幅では自動で 1 列にする（画面幅ではなく中身の幅で決まる）。
+   li を grid にしてカードを行の高さいっぱいに伸ばし、隣どうしの箱の高さをそろえる */
+.works_list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--grid-gutter);
+  margin: 0;
+}
+.works_item { display: grid; }
+
+/* skills ------------------------------------------------------------- */
+.skills_body {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-stack-lg);
+}
+
+/* footer ------------------------------------------------------------- */
+/* 版の表記：PC は連絡先と同じ列（col 5–12）の下、SP は縦積みの最後 */
+/* 見出しを 2 行にまたがらせて、版の表記を連絡先のすぐ下に置く（見出しの高さで間が空かないように） */
+.footer .heading { grid-row: span 2; }
+.footer_version {
+  grid-column: 5 / -1;
+  margin-block-start: var(--space-stack-md);
+  font-size: var(--fs-body);
+  color: var(--color-text-secondary);
+}
+.footer_list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-self: start;
+  column-gap: var(--space-stack-md);
+}
+
+/* =============================================================
+   背景アニメーション（ascii-statue。Figma の ascii_bg / ascii_toggle）
+   本体は js/ascii-statue.js（配布物のまま）。像は画面の右下、セル 8px
+   ============================================================= */
+.ascii {
+  --ascii-bg: var(--color-bg-base);
+  --ascii-grid: rgb(0 0 0 / 0.06);
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--ascii-bg);
+  background-image:
+    linear-gradient(to right, var(--ascii-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ascii-grid) 1px, transparent 1px);
+  background-size: var(--ascii-cell, 8px) var(--ascii-cell, 8px);
+}
+:root[data-theme="dark"] .ascii {
+  --ascii-grid: rgb(255 255 255 / 0.045);
+}
+.ascii_canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+/* 動きを減らす設定のときだけ、ステートメントより下で像を薄くする（.ascii--dim は ascii-bg.js が付ける）。
+   この設定では像が崩れずに完成形のまま残り、本文の後ろに出続けるため。方眼はそのまま。
+   動きがあるときは像が崩れて破片になるので薄くしない（破片・インジケーターをそのまま見せる） */
+@media (prefers-reduced-motion: reduce) {
+  .ascii--dim .ascii_canvas {
+    opacity: 0.15;
+  }
+}
+
+/* 一時停止ボタン（WCAG 2.2.2）。画面の右下に固定
+   iOS Safari：position: fixed の下端はツールバーの伸縮で動く。
+   viewport-fit=cover にしていないので safe-area は 0 だが、将来入れても重ならないよう max() で受ける */
+/* アイコンだけのボタン（44×44）。読み上げ名は aria-label で固定し、状態は aria-pressed で伝える。
+   再生中（aria-pressed="false"）は「一時停止」、停止中（"true"）は「再生」のアイコンを出す */
+.ascii_toggle {
+  position: fixed;
+  inset-block-end: max(var(--space-stack-sm), env(safe-area-inset-bottom));
+  inset-inline-end: max(var(--space-stack-sm), env(safe-area-inset-right));
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-base);
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-box);
+  cursor: pointer;
+}
+/* 動きを減らす設定ではモジュールが hidden を付ける。display: grid が hidden に勝つので明示する */
+.ascii_toggle[hidden] {
+  display: none;
+}
+.ascii_toggle > span {
+  display: block;
+  line-height: 0;
+}
+.ascii_toggle .icon {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.ascii_toggle:not([aria-pressed="true"]) > .ascii_toggle_icon--play,
+.ascii_toggle[aria-pressed="true"] > .ascii_toggle_icon--pause {
+  display: none;
+}
+.ascii_toggle:hover {
+  border-color: var(--color-text-primary);
+}
+.ascii_toggle:focus-visible {
+  color: var(--color-text-on-focus);
+  background-color: var(--color-focus-bg);
+}
+
+/* =============================================================
+   言語の出し分け（本文だけ。ステートメント・見出し・ナビは常に表示）
+   display: none なので、非表示側は読み上げにも出ない
+   ============================================================= */
+[data-lang="ja"] .i18n:not(:lang(ja)),
+[data-lang="en"] .i18n:not(:lang(en)) { display: none; }
+
+/* =============================================================
+   768px 以下：縦積み
+   ============================================================= */
+@media (max-width: 768px) {
+  .section_inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-stack-md);
+  }
+  .footer > .section_inner { row-gap: var(--space-stack-lg); }
+
+  /* ヘッダーは 3 段：ブランド（横並び）／ナビ／JA / EN＋テーマ */
+  .header_inner,
+  .header_tools {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: var(--space-stack-xs);
+  }
+  .header_brand {
+    flex-direction: row;
+    align-items: baseline;
+    column-gap: var(--space-stack-xs);
+  }
+
+  /* SP のステートメントも「画面の高さ − ヘッダー」にして、背景の像が見える場所を作る。
+     文字は上寄せ（像は画面の下端に出るので、中央だと重なりやすい）。
+     iOS Safari はアドレスバーの伸縮で dvh が変わり、スクロール中に高さが動くので svh を使う */
+  .section_statement .section_inner {
+    min-block-size: calc(100svh - var(--header-height, 211px));
+  }
+
+  .footer_list {
+    flex-direction: column;
+    row-gap: var(--space-stack-md);
+  }
+}
+
+/* 動きを足すときの受け皿（現状は動きなし） */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

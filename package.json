@@ -1,0 +1,19 @@
+{
+  "name": "username-github-io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "ejs": "^3.1.10",
+    "js-yaml": "^5.4.2",
+    "vite": "^8.3.0",
+    "vite-plugin-ejs": "^2.0.0"
+  }
+}

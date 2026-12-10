@@ -1,0 +1,106 @@
+# サイト全体の設定と、言語で出し分けない文言
+# 文言の出典: Figma v4 design（../figma-study/handoff/spec.md）
+
+title: Shin Ota          # <title>
+
+# h1（ブランド名）。英名と和名を 1 つの見出しにまとめる
+name:
+  en: Shin Ota
+  ja: オオタシン
+
+# ステートメント（英語のみ。言語切り替えの対象外）
+statement: Build it right, then play.
+
+html:
+  lang: ja              # 文書の言語。言語を切り替えても ja のまま（英語の本文要素にだけ lang="en"）
+  display_lang: ja       # 本文の表示言語。既定は日本語（デザインどおり）。ja / en
+
+skip_link: 本文へ移動
+
+# ヘッダーのナビ（ページ内リンク）
+nav:
+  - label: About
+    href: "#about"
+  - label: Works
+    href: "#works"
+  - label: Skills
+    href: "#skills"
+  - label: Contact
+    href: "#contact"
+
+# テーマ切り替え（既定は Light。スイッチを入れると Dark）
+theme_switch:
+  label: ダークモード    # スイッチの読み上げ名（aria-label）。見た目は太陽と月のアイコン
+
+# 背景アニメーション（ascii-statue）の一時停止ボタン。ラベルは固定し、状態は aria-pressed で伝える
+ascii_toggle: 背景アニメーションを一時停止
+
+# 並び順どおりに出力する。
+# 言語を足すときは data/locales/<code>.yml を置いてここに登録し、lang_switch.options にも足す
+locales:
+  - ja
+  - en
+
+# 言語切り替え。日英は並べず一方を表示する（Figma §11、2026-12-09 決定）
+# 切り替えるのは本文（About・Playground・Skills のリード）だけ
+lang_switch:
+  label: 表示言語        # 読み上げ用のグループ名（文書が ja なので日本語）
+  options:
+    - code: ja
+      label: JA
+    - code: en
+      label: EN
+
+# 見出し（英ラベル＋日本語タイトル。言語切り替えに関係なく両方出す）
+headings:
+  about:
+    label: About
+    title: 自己紹介
+  works:
+    label: Works
+    title: 制作物
+  skills:
+    label: Skills
+    title: できること
+  contact:
+    label: Contact
+    title: 連絡先
+
+# Works のカード（並び順どおりに表示）。説明文は locales の works.<key>
+# 画像はサイトのスクリーンショット（1440×849）。PC・SP とも切り抜かずに元の比率で見せる
+# alt は空：カードのタイトルがリンク名になるので装飾扱い
+works:
+  - key: playground
+    href: playground/
+    title: Playground
+    title_lang: en
+    image: { src: images/playground-banner.png, width: 1440, height: 849, alt: "" }
+  - key: wcag
+    href: wcag/
+    title: WCAG 2.2 達成基準チェックリスト
+    title_lang: ja
+    image: { src: images/wcag-banner.png, width: 1440, height: 849, alt: "" }
+
+# スキルツリー（日英共通）。name は分類名（表示では末尾に「/」が付く）、items がその分類のスキル
+skills:
+  - name: markup
+    items: [HTML, CSS, SCSS, Pug]
+  - name: script
+    items: [JavaScript, jQuery]
+  - name: motion
+    items: [GSAP, Lottie]
+  - name: build
+    items: [Vite, EJS, Gulp, SVN / Git]
+  - name: design
+    items: [Figma, Adobe XD, Photoshop, Illustrator]
+
+contact:
+  - label: Email
+    href: "mailto:ota.234.ota@gmail.com"
+  - label: Instagram
+    href: "https://www.instagram.com/5hin0ta/"
+  - label: GitHub
+    href: "https://github.com/5hin0ta-ui"
+
+# サイトの版（フッターに「ver 1.0」と表示）
+version: "1.0"
