@@ -2,7 +2,7 @@
 
 トップページ（Vite + EJS + YAML）を GitHub Pages（https://5hin0ta-ui.github.io/）へ配信する。
 
-Playground はこのリポジトリには含めない。別リポジトリ [5hin0ta-ui/playground](https://github.com/5hin0ta-ui/playground) が  で公開している。
+Playground はこのリポジトリには含めない。別リポジトリ [5hin0ta-ui/playground](https://github.com/5hin0ta-ui/playground) が `/playground/` で公開している。
 
 ## 構成
 
